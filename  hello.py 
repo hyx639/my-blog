@@ -1,0 +1,55 @@
+# -*- coding: utf-8 -*-
+"""
+作者：hyx639
+日期：2026-12-09
+说明：GitHub 作业 —— 我的第一个 Python 程序
+"""
+
+
+def introduce(name, major, hobby):
+    print("=" * 30)
+    print("姓名：" + name)
+    print("专业：" + major)
+    print("爱好：" + hobby)
+    print("=" * 30)
+
+
+def calc_sum(numbers):
+    total = 0
+    for n in numbers:
+        total += n
+    return total
+
+
+def calc_average(numbers):
+    if len(numbers) == 0:
+        return 0
+    return round(calc_sum(numbers) / len(numbers), 2)
+
+
+def calculator(a, b, op):
+    if op == "+":
+        return a + b
+    elif op == "-":
+        return a - b
+    elif op == "*":
+        return a * b
+    elif op == "/":
+        if b == 0:
+            return "错误：除数不能为0"
+        return a / b
+    else:
+        return "错误：不支持的运算符"
+
+
+if __name__ == "__main__":
+    introduce("hyx639", "计算机科学与技术", "编程、跑步")
+
+    scores = [88, 92, 76, 95, 84]
+    print("成绩列表：" + str(scores))
+    print("总分：" + str(calc_sum(scores)))
+    print("平均分：" + str(calc_average(scores)))
+
+    print("--- 计算器测试 ---")
+    print("12 + 5 = " + str(calculator(12, 5, "+")))
+    print("12 * 5 = " + str(calculator(12, 5, "*")))
